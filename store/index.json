@@ -1,0 +1,753 @@
+{
+  "schemaVersion": 1,
+  "generated": "2026-12-11",
+  "connectors": [
+    {
+      "id": "aether.apps",
+      "name": "App-Starter & Dashboard",
+      "version": "1.1.0",
+      "versionCode": 2,
+      "category": "system",
+      "description": "Für den Dashboard-Betrieb auf dem Zweitgerät: Apps als Fenster oder mit Bild-im-Bild-Dashboard starten. Optional erkennt die Kamera lokal, ob jemand im Raum ist – sonst geht es zurück zum Dashboard in den Ruhemodus.",
+      "icon": "apps",
+      "tags": [
+        "apps",
+        "starten",
+        "dashboard",
+        "echo show",
+        "bild im bild",
+        "fenster",
+        "kamera",
+        "anwesenheit",
+        "ruhemodus",
+        "system"
+      ],
+      "manifest": "connectors/apps/manifest.json",
+      "sha256": "0e0920bf839237b67a72550db49a2f32244bc9c0e6e59f1301dc89f64920cf84",
+      "minAppVersionCode": 0,
+      "actions": [
+        "App starten",
+        "App als Fenster starten",
+        "Zurück zum Dashboard",
+        "Anwesenheitserkennung an",
+        "Anwesenheitserkennung aus",
+        "Ruhemodus"
+      ]
+    },
+    {
+      "id": "aether.briefing",
+      "name": "Morgen-Briefing",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "category": "organization",
+      "description": "Auf Zuruf oder per Knopf: Wetter, Termine, Wecker und Erinnerungen für heute in einem kurzen Überblick.",
+      "icon": "today",
+      "tags": [
+        "briefing",
+        "morgen",
+        "überblick",
+        "tag",
+        "wetter",
+        "termine",
+        "organisation"
+      ],
+      "manifest": "connectors/briefing/manifest.json",
+      "sha256": "b448cd6ad51c7d9f7a54b0988c49d5e81f60681e18770e1e603cf88c74d7a596",
+      "minAppVersionCode": 131,
+      "actions": [
+        "Briefing"
+      ]
+    },
+    {
+      "id": "aether.calendar",
+      "name": "Kalender",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "category": "organization",
+      "description": "Termine abrufen und neue Termine im Gerätekalender planen.",
+      "icon": "event",
+      "tags": [
+        "kalender",
+        "termin",
+        "termine",
+        "planen",
+        "erinnerung",
+        "organisation",
+        "woche"
+      ],
+      "manifest": "connectors/calendar/manifest.json",
+      "sha256": "17470b6714623e6b541b496100c74a7133b0aecb22acbc3af641497bb2ea5ec4",
+      "minAppVersionCode": 0,
+      "actions": [
+        "Termine heute",
+        "Nächste Termine",
+        "Termin planen"
+      ]
+    },
+    {
+      "id": "aether.camera",
+      "name": "Kamera: Was siehst du?",
+      "version": "1.3.0",
+      "versionCode": 5,
+      "category": "media",
+      "description": "Aether schaut durch die Kamera oder auf ein Bild: „Was siehst du?“, „Lies das vor“, „Erklär mir das“, „Analysiere das Bild“. Online beschreibt die Cloud-KI (Groq, Grok oder Gemini) das Bild ausführlich; ohne Internet oder im Lokal-Modus erkennen leichte ML-Kit-Bausteine Text, Gegenstände und QR-Codes direkt auf dem Gerät. Neu: Stell freie Fragen zum Bild, z. B. „Was halte ich in meiner Hand?“, „Was hab ich auf dem Kopf?“ oder „Warum ist das in meiner Hand rot?“.",
+      "icon": "photo_camera",
+      "tags": [
+        "kamera",
+        "foto",
+        "bild",
+        "was siehst du",
+        "was ist das",
+        "schau mal",
+        "texterkennung",
+        "vorlesen",
+        "objekterkennung",
+        "lokal",
+        "medien",
+        "erklären",
+        "analysieren",
+        "qr-code",
+        "barcode",
+        "cloud-ki",
+        "vision",
+        "frage",
+        "hand",
+        "kopf",
+        "farbe"
+      ],
+      "manifest": "connectors/camera/manifest.json",
+      "sha256": "f034731de47f70d588d1131e6026488c9cb4b7f5d855a44ac96b1eec107946c2",
+      "minAppVersionCode": 133,
+      "actions": [
+        "Was siehst du?",
+        "Was ist das?",
+        "Frage zum Bild",
+        "Text vorlesen",
+        "Erklär mir das",
+        "Bild analysieren",
+        "Text im Bild vorlesen",
+        "Bildschirm erklären",
+        "Foto machen"
+      ]
+    },
+    {
+      "id": "aether.email",
+      "name": "E-Mail",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "category": "organization",
+      "description": "E-Mails verfassen – auch mit Anhängen wie Fotos, PDFs oder Präsentationen – und in deiner Mail-App senden.",
+      "icon": "mail",
+      "tags": [
+        "email",
+        "e-mail",
+        "mail",
+        "post",
+        "anhang",
+        "praesentation",
+        "bilder",
+        "senden",
+        "schreiben"
+      ],
+      "manifest": "connectors/email/manifest.json",
+      "sha256": "3aefa5c52c5ab4b9534c34d19b710c872f57587e32cbca5be0d939517de339e2",
+      "minAppVersionCode": 0,
+      "actions": [
+        "E-Mail schreiben",
+        "Fotos per E-Mail senden"
+      ]
+    },
+    {
+      "id": "aether.fastdrop2",
+      "name": "Fast Drop v2",
+      "version": "2.0.0",
+      "versionCode": 1,
+      "category": "communication",
+      "description": "Das neue Fast Drop fürs Dashboard: neues Menü, Verbinden per Tippen, Empfangsbestätigung, automatisches Wiederholen bei Abbruch und mehrere Bilder/Dateien auf einmal. Ersetzt auf diesem Gerät das alte Fast Drop – Geräte mit dem alten Fast Drop bleiben erreichbar. Alles bleibt im Heimnetz.",
+      "icon": "send",
+      "tags": [
+        "fast drop",
+        "senden",
+        "dateien",
+        "handy",
+        "teilen",
+        "übertragen",
+        "kommunikation"
+      ],
+      "manifest": "connectors/fastdrop2/manifest.json",
+      "sha256": "fdae98c38faa891ed46d365c314ceaf2291562816e96f74a86c282ba4b56452a",
+      "minAppVersionCode": 133,
+      "actions": [
+        "Fast Drop öffnen",
+        "Text ans Handy schicken"
+      ]
+    },
+    {
+      "id": "aether.gallery",
+      "name": "Kamera & Fotos",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "category": "media",
+      "description": "Öffnet Aethers eigene Kamera (Frontkamera zuerst, Auslöser speichert unter Bilder/Aether) und die Galerie mit allen Fotos, die Aether gemacht hat.",
+      "icon": "photo_camera",
+      "tags": [
+        "kamera",
+        "foto",
+        "fotos",
+        "galerie",
+        "bilder",
+        "selfie",
+        "medien"
+      ],
+      "manifest": "connectors/gallery/manifest.json",
+      "sha256": "b3b2ac3400abe996ca7576cad1c4e895489b43d7710cfe222de342b4967f6a46",
+      "minAppVersionCode": 131,
+      "actions": [
+        "Kamera öffnen",
+        "Fotos zeigen"
+      ]
+    },
+    {
+      "id": "aether.heating",
+      "name": "Heizung",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "category": "smart_home",
+      "description": "Heizung und Thermostate über Home Assistant steuern: Temperatur, an/aus, Status.",
+      "icon": "thermostat",
+      "tags": [
+        "heizung",
+        "thermostat",
+        "temperatur",
+        "waerme",
+        "klima",
+        "smart home",
+        "home assistant",
+        "grad"
+      ],
+      "manifest": "connectors/heating/manifest.json",
+      "sha256": "cb8f180ae1a1d83a59af2cb1f9753c9425c090762b02bccb0c82dd8ce972418b",
+      "minAppVersionCode": 0,
+      "actions": [
+        "Temperatur einstellen",
+        "Heizung an",
+        "Heizung aus",
+        "Raumtemperatur abfragen"
+      ]
+    },
+    {
+      "id": "aether.imagegen",
+      "name": "Bildgenerator",
+      "version": "1.1.0",
+      "versionCode": 2,
+      "category": "media",
+      "description": "Erstellt Bilder aus deinen Worten: „Erstelle ein Bild von einem Leuchtturm im Sturm“. Standardmäßig über Pollinations.ai – kostenlos, ohne Konto und ohne Rechenlast auf dem Gerät. Optional mit eigenem Hugging-Face-Token (FLUX.1-schnell). Das Bild erscheint groß auf dem Dashboard und lässt sich direkt per WhatsApp oder Messenger weiterschicken.",
+      "icon": "palette",
+      "tags": [
+        "bild",
+        "bilder",
+        "generieren",
+        "erstellen",
+        "malen",
+        "zeichnen",
+        "ki",
+        "kunst",
+        "foto",
+        "pollinations",
+        "flux",
+        "hugging face",
+        "medien"
+      ],
+      "manifest": "connectors/imagegen/manifest.json",
+      "sha256": "a98f2dc2e0d2cd7ffa2b3ce265b6b847d01d1c0341b06db640dc816f146ea0bb",
+      "minAppVersionCode": 0,
+      "actions": [
+        "Bild erstellen",
+        "Noch eine Variante",
+        "Letztes Bild zeigen"
+      ]
+    },
+    {
+      "id": "aether.images",
+      "name": "Lokale Bildersuche",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "category": "media",
+      "description": "Findet Fotos auf dem Gerät nach Motiven wie „Katze“ oder „Strand“ – die Analyse läuft komplett lokal.",
+      "icon": "image_search",
+      "tags": [
+        "bilder",
+        "fotos",
+        "galerie",
+        "suche",
+        "motiv",
+        "katze",
+        "hund",
+        "lokal",
+        "datenschutz",
+        "medien"
+      ],
+      "manifest": "connectors/images/manifest.json",
+      "sha256": "55b6c7635c78f9755b033bd9cbc2060ed54824034d41c4a669a07f1e69b0fc28",
+      "minAppVersionCode": 0,
+      "actions": [
+        "Fotos suchen",
+        "Fotos analysieren"
+      ]
+    },
+    {
+      "id": "aether.lights",
+      "name": "Licht",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "category": "smart_home",
+      "description": "Lichter über Home Assistant schalten und dimmen – direkt im Heimnetz.",
+      "icon": "lightbulb",
+      "tags": [
+        "licht",
+        "lampe",
+        "beleuchtung",
+        "smart home",
+        "home assistant",
+        "dimmen",
+        "hue"
+      ],
+      "manifest": "connectors/lights/manifest.json",
+      "sha256": "fcf60b95be9c90d5c54e45afe8d66c153915cf9e27b3d474861d93e14d49bb26",
+      "minAppVersionCode": 0,
+      "actions": [
+        "Licht an",
+        "Licht aus",
+        "Helligkeit einstellen",
+        "Status abfragen"
+      ]
+    },
+    {
+      "id": "aether.lists",
+      "name": "Notizen & Einkaufsliste",
+      "version": "1.0.1",
+      "versionCode": 2,
+      "category": "organization",
+      "description": "Einkaufsliste und Notizen per Sprache – als große Karte auf dem Dashboard und per Aether Fast Drop ans Handy. Alles bleibt lokal auf dem Gerät.",
+      "icon": "checklist",
+      "tags": [
+        "liste",
+        "einkaufsliste",
+        "einkaufen",
+        "notiz",
+        "notizen",
+        "merken",
+        "organisation",
+        "todo",
+        "quick-drop"
+      ],
+      "manifest": "connectors/lists/manifest.json",
+      "sha256": "ef6627adbe092c7411bdc22f111b8d2adbfc27b158f40de7936aebc6219eec06",
+      "minAppVersionCode": 0,
+      "actions": [
+        "Auf die Einkaufsliste",
+        "Einkaufsliste zeigen",
+        "Notiz anlegen",
+        "Notizen zeigen",
+        "Notiz löschen",
+        "Alle Notizen löschen",
+        "Einkaufsliste ans Handy",
+        "Notizen ans Handy"
+      ]
+    },
+    {
+      "id": "aether.lyrics",
+      "name": "Songtext",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "category": "media",
+      "description": "Zeigt den Text zum Song, der gerade läuft (Spotify, YouTube Music, Radio …). Bei den meisten Songs läuft die aktuelle Zeile synchron mit. Texte kommen von LRCLIB; gesendet werden nur Titel, Künstler und Länge.",
+      "icon": "music",
+      "tags": [
+        "songtext",
+        "lyrics",
+        "liedtext",
+        "karaoke",
+        "spotify",
+        "musik",
+        "medien"
+      ],
+      "manifest": "connectors/lyrics/manifest.json",
+      "sha256": "893ea279980e0c0c712e3af6b780f786c176679207f900792a4d4a5a1953f6ae",
+      "minAppVersionCode": 131,
+      "actions": [
+        "Songtext zeigen"
+      ]
+    },
+    {
+      "id": "aether.messenger",
+      "name": "Messenger",
+      "version": "1.1.0",
+      "versionCode": 2,
+      "category": "communication",
+      "description": "Nachrichten und Dateien (Bilder, Präsentationen, Dokumente) für Messenger, Telegram, Signal, Threema oder SMS vorbereiten.",
+      "icon": "forum",
+      "tags": [
+        "nachrichten",
+        "nachricht",
+        "chat",
+        "messenger",
+        "facebook",
+        "telegram",
+        "signal",
+        "threema",
+        "sms",
+        "schreiben",
+        "senden",
+        "bild",
+        "foto",
+        "datei",
+        "dokument",
+        "praesentation",
+        "pdf",
+        "anhang"
+      ],
+      "manifest": "connectors/messenger/manifest.json",
+      "sha256": "25799a0affef57bdb547e02fa798a15af9ddf2788466f1684824fe33c9f665f3",
+      "minAppVersionCode": 0,
+      "actions": [
+        "Nachricht vorbereiten",
+        "Datei senden",
+        "Foto aufnehmen & senden",
+        "SMS an Kontakt",
+        "Messenger öffnen"
+      ]
+    },
+    {
+      "id": "aether.music",
+      "name": "Musik-Player",
+      "version": "1.1.1",
+      "versionCode": 3,
+      "category": "media",
+      "description": "Wiedergabe steuern: Play/Pause, Titel wechseln, Lautstärke und Musik suchen.",
+      "icon": "music",
+      "tags": [
+        "musik",
+        "player",
+        "wiedergabe",
+        "spotify",
+        "lied",
+        "song",
+        "lautstaerke",
+        "medien",
+        "audio"
+      ],
+      "manifest": "connectors/music/manifest.json",
+      "sha256": "c708581bd7428b1c2f20bd6098579134ca0a52b08eec6a8f35e10e17ec683893",
+      "minAppVersionCode": 123,
+      "actions": [
+        "Play / Pause",
+        "Nächster Titel",
+        "Vorheriger Titel",
+        "Lauter",
+        "Leiser",
+        "Musik suchen & abspielen",
+        "Musik-App öffnen"
+      ]
+    },
+    {
+      "id": "aether.remote",
+      "name": "PC- & Server-Remote",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "category": "system",
+      "description": "Schaltet deinen PC per Wake-on-LAN ein, löst fest hinterlegte Webhooks aus (z. B. Home Assistant, Node-RED) und führt vorher eingetragene SSH-Befehle auf Servern im Heimnetz aus. Nur private Adressen; frei gesprochene Befehle werden nie ausgeführt.",
+      "icon": "computer",
+      "tags": [
+        "pc",
+        "computer",
+        "server",
+        "nas",
+        "wake on lan",
+        "wol",
+        "einschalten",
+        "hochfahren",
+        "webhook",
+        "ssh",
+        "heimnetz",
+        "remote",
+        "fernsteuerung"
+      ],
+      "manifest": "connectors/remote/manifest.json",
+      "sha256": "b5541d1f936fb341d506688b3091bad021d0d8e44b4b1cdb1c73efa38f19b998",
+      "minAppVersionCode": 0,
+      "actions": [
+        "PC einschalten",
+        "Webhook auslösen",
+        "Server-Befehl ausführen"
+      ]
+    },
+    {
+      "id": "aether.sleep",
+      "name": "Einschlaf-Timer",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "category": "media",
+      "description": "Musik zum Einschlafen: Nach der gewählten Zeit wird Spotify, Radio & Co. über eine Minute langsam leiser und dann angehalten. Am nächsten Tag ist die Lautstärke wieder normal.",
+      "icon": "bedtime",
+      "tags": [
+        "einschlafen",
+        "schlaftimer",
+        "sleep timer",
+        "einschlaftimer",
+        "musik aus",
+        "nacht",
+        "medien"
+      ],
+      "manifest": "connectors/sleep/manifest.json",
+      "sha256": "3bc2b12f0e0ea42dacc6d419553f0fe264449a5500d2eab08f8585dcf67f5c41",
+      "minAppVersionCode": 131,
+      "actions": [
+        "Einschlaf-Timer starten",
+        "Einschlaf-Timer aus"
+      ]
+    },
+    {
+      "id": "aether.songid",
+      "name": "Musikerkennung",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "category": "media",
+      "description": "Erkennt Lieder übers Mikrofon, auch von einem anderen Gerät: „Erkenne dieses Lied“, „Was läuft da gerade?“. Aether hört nur auf Anfrage etwa 8 Sekunden zu und schickt die Aufnahme an AudD. Dafür brauchst du einen eigenen, kostenlosen AudD-Schlüssel von dashboard.audd.io.",
+      "icon": "music",
+      "tags": [
+        "shazam",
+        "lied erkennen",
+        "musik erkennen",
+        "song",
+        "titel",
+        "was läuft",
+        "audd",
+        "medien"
+      ],
+      "manifest": "connectors/songid/manifest.json",
+      "sha256": "19ad2cf41e7ffc9fc13cb22d343ce205bfddca79aa3c4eb22797803362a80ca9",
+      "minAppVersionCode": 240,
+      "actions": [
+        "Lied erkennen"
+      ]
+    },
+    {
+      "id": "aether.spotify",
+      "name": "Spotify & Webradio",
+      "version": "1.2.0",
+      "versionCode": 4,
+      "category": "media",
+      "description": "Spielt Musik, Künstler und Playlists auf Spotify („Spiele Queen“, „Spiele die Playlist Chill“) und setzt mit nur „Spotify“ das zuletzt Gehörte fort – mit Ansage, was läuft. Dazu Wiedergabe-Steuerung, Lieblings-Playlist und eigener Webradio-Stream. Mit eigener Spotify-Developer-App: Client-ID eintragen und „Verbinde mein Spotify“ sagen, dann spielt Aether gezielt Titel und Playlists aus deinem Konto.",
+      "icon": "queue_music",
+      "tags": [
+        "spotify",
+        "playlist",
+        "musik",
+        "radio",
+        "webradio",
+        "stream",
+        "pause",
+        "weiter",
+        "lieblingsmusik",
+        "medien"
+      ],
+      "manifest": "connectors/spotify/manifest.json",
+      "sha256": "e803ea76de2a3a540e3ac7ccffcbaf3797880abe3b1af7b56ccdbbac59091196",
+      "minAppVersionCode": 123,
+      "actions": [
+        "Spotify-Konto verbinden",
+        "Playlist starten",
+        "Spotify fortsetzen",
+        "Playlist suchen & abspielen",
+        "Auf Spotify abspielen",
+        "Pause",
+        "Nächster Titel",
+        "Eigenes Webradio"
+      ]
+    },
+    {
+      "id": "aether.sysmon",
+      "name": "System- & Netzwerk-Monitor",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "category": "system",
+      "description": "RAM-Auslastung, Akku-Zustand und Gerätetemperatur – und ob NAS, PC oder Server im Heimnetz online sind (Port-Check, rein lokal).",
+      "icon": "monitor_heart",
+      "tags": [
+        "system",
+        "monitor",
+        "ram",
+        "speicher",
+        "akku",
+        "temperatur",
+        "netzwerk",
+        "nas",
+        "server",
+        "pc",
+        "ping",
+        "online",
+        "heimnetz"
+      ],
+      "manifest": "connectors/sysmon/manifest.json",
+      "sha256": "9d9be18ae162e522316915e584f6c1531eeb7309b2d6b906c21d8354d8a64b90",
+      "minAppVersionCode": 0,
+      "actions": [
+        "Gerätestatus",
+        "Heimnetz prüfen",
+        "Ist Gerät online?"
+      ]
+    },
+    {
+      "id": "aether.transit",
+      "name": "ÖPNV & Abfahrten",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "category": "organization",
+      "description": "Nächste Abfahrten an deiner Stamm-Haltestelle (Bus, Tram, U-/S-Bahn, Regionalverkehr in Deutschland) – auf Zuruf und im Morgen-Briefing.",
+      "icon": "directions_bus",
+      "tags": [
+        "öpnv",
+        "oepnv",
+        "bus",
+        "bahn",
+        "zug",
+        "tram",
+        "s-bahn",
+        "u-bahn",
+        "abfahrt",
+        "abfahrten",
+        "fahrplan",
+        "haltestelle",
+        "pendeln"
+      ],
+      "manifest": "connectors/transit/manifest.json",
+      "sha256": "86f8542fc493f34afd084c36eeec7a0073c1926ce27dc030586db4556c4c1b26",
+      "minAppVersionCode": 0,
+      "actions": [
+        "Nächste Abfahrten",
+        "Abfahrten an Haltestelle"
+      ]
+    },
+    {
+      "id": "aether.translate",
+      "name": "Übersetzer & Vokabeln",
+      "version": "1.1.0",
+      "versionCode": 2,
+      "category": "organization",
+      "description": "Übersetzt Wörter und Sätze: „Was heißt Guten Morgen auf Polnisch?“. Online über die Cloud-KI (Groq, Grok oder Gemini) (natürliche Übersetzungen), ohne Internet oder im Lokal-Modus mit Google-ML-Kit-Sprachpaketen direkt auf dem Gerät (Deutsch, Englisch, Polnisch, Russisch, Ukrainisch, Französisch, Spanisch, Italienisch, Türkisch, Niederländisch).",
+      "icon": "translate",
+      "tags": [
+        "übersetzen",
+        "uebersetzen",
+        "übersetzer",
+        "vokabeln",
+        "sprache",
+        "englisch",
+        "polnisch",
+        "russisch",
+        "französisch",
+        "spanisch",
+        "was heißt",
+        "wie sagt man",
+        "organisation"
+      ],
+      "manifest": "connectors/translate/manifest.json",
+      "sha256": "888f4fcae1d710ffae36f157b4b8cdc1a3a4be4401d2e87b2c78c31b5de3df07",
+      "minAppVersionCode": 0,
+      "actions": [
+        "Übersetzen",
+        "Ins Deutsche"
+      ]
+    },
+    {
+      "id": "aether.weather",
+      "name": "Wetter",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "category": "organization",
+      "description": "Aktuelles Wetter und Vorhersage über Open-Meteo – ohne Konto, ohne Tracking.",
+      "icon": "partly_cloudy",
+      "tags": [
+        "wetter",
+        "vorhersage",
+        "temperatur",
+        "regen",
+        "sonne",
+        "wind",
+        "klima"
+      ],
+      "manifest": "connectors/weather/manifest.json",
+      "sha256": "c3ea5fb74e6ece4652ed80e89710e9166d5879abb3924e649d347ca653390f6b",
+      "minAppVersionCode": 0,
+      "actions": [
+        "Aktuelles Wetter",
+        "Vorhersage",
+        "Wetter an einem Ort"
+      ]
+    },
+    {
+      "id": "aether.webuntis",
+      "name": "WebUntis",
+      "version": "1.1.0",
+      "versionCode": 2,
+      "category": "organization",
+      "description": "Dein Stundenplan aus WebUntis per Sprache: „Wie ist mein Stundenplan morgen?“, „Was brauche ich morgen für die Schule?“. Du meldest dich einmal mit deinem WebUntis-Konto an; Passwort bleibt verschlüsselt auf dem Gerät. Abgerufen wird nur auf Anfrage.",
+      "icon": "schedule",
+      "tags": [
+        "schule",
+        "stundenplan",
+        "webuntis",
+        "untis",
+        "unterricht",
+        "vertretung",
+        "ausfall",
+        "schulsachen"
+      ],
+      "manifest": "connectors/webuntis/manifest.json",
+      "sha256": "9e8d75d9dd7854bf4a3c229883e547cef78a7c0b96910644b6f887a263f0a0ce",
+      "minAppVersionCode": 240,
+      "actions": [
+        "Stundenplan ansagen",
+        "Schulsachen ansagen"
+      ]
+    },
+    {
+      "id": "aether.whatsapp",
+      "name": "WhatsApp",
+      "version": "1.1.0",
+      "versionCode": 2,
+      "category": "communication",
+      "description": "Bereitet WhatsApp-Nachrichten an Kontakte vor – jetzt auch mit Bildern, Präsentationen (PPTX/PDF) und Dokumenten.",
+      "icon": "chat",
+      "tags": [
+        "nachrichten",
+        "nachricht",
+        "chat",
+        "messenger",
+        "whatsapp",
+        "schreiben",
+        "senden",
+        "kontakt",
+        "bild",
+        "foto",
+        "datei",
+        "dokument",
+        "praesentation",
+        "pdf",
+        "anhang"
+      ],
+      "manifest": "connectors/whatsapp/manifest.json",
+      "sha256": "c2281afdbc572d68dff5890ef3ceb067aad0ef0bc201edb6542f8f5ea0dabeac",
+      "minAppVersionCode": 0,
+      "actions": [
+        "Nachricht an Kontakt",
+        "Text teilen (Chat wählen)",
+        "Datei an Kontakt",
+        "Foto aufnehmen & senden",
+        "Datei teilen (Chat wählen)",
+        "WhatsApp öffnen"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "id": "aether.camera",
+  "name": "Kamera: Was siehst du?",
+  "version": "1.3.0",
+  "versionCode": 5,
+  "category": "media",
+  "icon": "photo_camera",
+  "author": "Aether Home",
+  "description": "Aether schaut durch die Kamera oder auf ein Bild: „Was siehst du?“, „Lies das vor“, „Erklär mir das“, „Analysiere das Bild“. Online beschreibt die Cloud-KI (Groq, Grok oder Gemini) das Bild ausführlich; ohne Internet oder im Lokal-Modus erkennen leichte ML-Kit-Bausteine Text, Gegenstände und QR-Codes direkt auf dem Gerät. Neu: Stell freie Fragen zum Bild, z. B. „Was halte ich in meiner Hand?“, „Was hab ich auf dem Kopf?“ oder „Warum ist das in meiner Hand rot?“.",
+  "tags": [
+    "kamera",
+    "foto",
+    "bild",
+    "was siehst du",
+    "was ist das",
+    "schau mal",
+    "texterkennung",
+    "vorlesen",
+    "objekterkennung",
+    "lokal",
+    "medien",
+    "erklären",
+    "analysieren",
+    "qr-code",
+    "barcode",
+    "cloud-ki",
+    "vision",
+    "frage",
+    "hand",
+    "kopf",
+    "farbe"
+  ],
+  "permissions": [
+    "camera"
+  ],
+  "network": {
+    "allowedHosts": [
+      "storage.googleapis.com",
+      "api.groq.com",
+      "api.x.ai",
+      "generativelanguage.googleapis.com"
+    ]
+  },
+  "settings": [
+    {
+      "key": "camera",
+      "label": "Kamera",
+      "type": "choice",
+      "default": "auto",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Automatisch (Frontkamera)"
+        },
+        {
+          "value": "front",
+          "label": "Frontkamera"
+        },
+        {
+          "value": "back",
+          "label": "Rückkamera"
+        }
+      ],
+      "minLevel": 1
+    },
+    {
+      "key": "save_photos",
+      "label": "Fotos in der Galerie speichern",
+      "type": "boolean",
+      "default": "true",
+      "description": "„Mach ein Foto“ legt das Bild unter Bilder/Aether ab. „Was siehst du?“ speichert nie etwas.",
+      "minLevel": 1
+    },
+    {
+      "key": "vision_cloud",
+      "label": "Cloud-Bildanalyse (Cloud-KI)",
+      "type": "boolean",
+      "default": "true",
+      "description": "Online wird das Bild (max. 1024 px, JPEG) zur Analyse an Cloud-KI gesendet und nicht gespeichert. Aus = immer nur lokal mit ML Kit. Im Privatsphäre-/Lokal-Modus verlässt nie ein Bild das Gerät.",
+      "minLevel": 0
+    }
+  ],
+  "actions": [
+    {
+      "id": "describe",
+      "title": "Was siehst du?",
+      "icon": "visibility",
+      "risk": "low",
+      "description": "Erkennt Gegenstände, Tiere und Szenen lokal (einmaliger Download des Bildmodells, ca. 4 MB).",
+      "utterances": [
+        "was siehst du [gerade|da|hier]",
+        "(schau|guck) mal",
+        "was ist (da|hier) zu sehen",
+        "was erkennst du"
+      ],
+      "handler": {
+        "type": "builtin",
+        "builtin": "camera.describe",
+        "args": {
+          "mode": "describe",
+          "source": "camera"
+        }
+      }
+    },
+    {
+      "id": "identify",
+      "title": "Was ist das?",
+      "icon": "search",
+      "risk": "low",
+      "utterances": [
+        "(schau|guck) [mal] was ist das",
+        "(schau|guck) [mal] [her] was ich [hier] (habe|hab|halte)",
+        "was ist das [hier|da]",
+        "was halte ich [hier] [in der hand]",
+        "was für ein (ding|gegenstand|tier|pflanze|blume) ist das"
+      ],
+      "handler": {
+        "type": "builtin",
+        "builtin": "camera.describe",
+        "args": {
+          "mode": "identify",
+          "source": "camera"
+        }
+      }
+    },
+    {
+      "id": "ask",
+      "title": "Frage zum Bild",
+      "icon": "visibility",
+      "risk": "low",
+      "description": "Beantwortet freie Fragen zu dem, was die Kamera sieht (online per Cloud-KI).",
+      "utterances": [
+        "was (halte|habe|hab|trage) ich (in|auf|an|um) {thing}",
+        "was (ist|steht|liegt) (in|auf|an) (meiner|meinem|meinen) {thing}",
+        "warum (ist|sind) {thing} (in meiner hand|in meinen händen|auf meinem kopf|vor mir|hier) {more}",
+        "warum (ist|sind) (mein|meine|meinen) {thing}",
+        "welche farbe (hat|haben) (mein|meine|meinen|das|der|die|es) {thing}",
+        "wie viele finger {thing}",
+        "wie viele {thing} (siehst|erkennst|zählst) du",
+        "(wie|was) (findest|sagst|meinst) du (zu|über|ueber) (mein|meine|meinen|meinem|meiner) {thing}",
+        "(wie|was) findest du (mein|meine|meinen) {thing}",
+        "(siehst|erkennst) du {thing} (in meiner hand|auf meinem kopf|an mir|bei mir|im bild)",
+        "(passt|steht) mir {thing}",
+        "schau dir [mal] {thing} an"
+      ],
+      "params": [
+        {
+          "name": "thing",
+          "label": "Was",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "more",
+          "label": "Mehr",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "handler": {
+        "type": "builtin",
+        "builtin": "camera.describe",
+        "args": {
+          "mode": "identify",
+          "source": "camera"
+        }
+      }
+    },
+    {
+      "id": "read",
+      "title": "Text vorlesen",
+      "icon": "text_fields",
+      "risk": "low",
+      "utterances": [
+        "was steht (da|hier) [drauf]",
+        "lies [mir] [das] vor",
+        "lies [mir] vor was (da|hier) steht",
+        "lies [mir] den text vor",
+        "(lies|lese) [mal] das schild vor"
+      ],
+      "handler": {
+        "type": "builtin",
+        "builtin": "camera.read",
+        "args": {
+          "mode": "read",
+          "source": "camera"
+        }
+      }
+    },
+    {
+      "id": "explain",
+      "title": "Erklär mir das",
+      "icon": "lightbulb",
+      "risk": "low",
+      "utterances": [
+        "(erklär|erklaer|erkläre|erklaere) [mir] [mal] das [hier|da]",
+        "was bedeutet das [hier|da|schild|zeichen|symbol]",
+        "wie funktioniert das [hier|da]"
+      ],
+      "handler": {
+        "type": "builtin",
+        "builtin": "camera.describe",
+        "args": {
+          "mode": "explain",
+          "source": "camera"
+        }
+      }
+    },
+    {
+      "id": "analyze",
+      "title": "Bild analysieren",
+      "icon": "image_search",
+      "risk": "low",
+      "utterances": [
+        "(analysiere|analysier|beschreib|beschreibe) [mir] das (bild|foto)",
+        "(analysiere|analysier|beschreib|beschreibe) [mir] das (letzte|empfangene|generierte) (bild|foto)",
+        "was ist auf dem (bild|foto) [zu sehen]",
+        "(erklär|erkläre|erklaer|erklaere) [mir] das (bild|foto)"
+      ],
+      "handler": {
+        "type": "builtin",
+        "builtin": "camera.describe",
+        "args": {
+          "mode": "analyze",
+          "source": "latest"
+        }
+      }
+    },
+    {
+      "id": "read_image",
+      "title": "Text im Bild vorlesen",
+      "icon": "text_snippet",
+      "risk": "low",
+      "utterances": [
+        "(lies|lese) [mir] [den text] (vom|aus dem|im) (bild|foto) vor",
+        "was steht (auf|in) dem (bild|foto)"
+      ],
+      "handler": {
+        "type": "builtin",
+        "builtin": "camera.read",
+        "args": {
+          "mode": "read",
+          "source": "latest"
+        }
+      }
+    },
+    {
+      "id": "screen",
+      "title": "Bildschirm erklären",
+      "icon": "screenshot_monitor",
+      "risk": "low",
+      "description": "Braucht die Bedienungshilfe (Einstellungen → Systemverwaltung).",
+      "utterances": [
+        "was (ist|steht) auf (dem|meinem) bildschirm",
+        "(erklär|erkläre|erklaer|erklaere|analysiere|lies) [mir] [den] bildschirm [vor]"
+      ],
+      "handler": {
+        "type": "builtin",
+        "builtin": "camera.describe",
+        "args": {
+          "mode": "explain",
+          "source": "screen"
+        }
+      }
+    },
+    {
+      "id": "photo",
+      "title": "Foto machen",
+      "icon": "photo_camera",
+      "risk": "low",
+      "utterances": [
+        "(mach|mache|nimm) [mal] ein (foto|bild|selfie)",
+        "(foto|bild) machen"
+      ],
+      "handler": {
+        "type": "builtin",
+        "builtin": "camera.photo"
+      }
+    }
+  ],
+  "changelog": [
+    "1.1.0: Cloud-Vision online (beschreiben, erklären, analysieren, vorlesen), Bilder aus Galerie, Aether Fast Drop oder vom Bildschirm, offline ML Kit mit Text, Objekten und QR-/Barcodes",
+    "1.0.0: Erste Version"
+  ],
+  "minAppVersionCode": 133
+}

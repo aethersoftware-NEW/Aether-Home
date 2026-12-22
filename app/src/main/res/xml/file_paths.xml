@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FileProvider: nur diese App-privaten Ordner können geteilt werden (WhatsApp/Messenger-Anhänge, Aether Fast Drop). -->
+<paths>
+    <cache-path name="share" path="share/" />
+    <files-path name="drop" path="drop/" />
+    <files-path name="images" path="images/" />
+</paths>

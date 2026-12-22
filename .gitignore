@@ -1,0 +1,26 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+**/build/
+/captures
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.keystore
+*.jks
+# Heruntergeladene Modelle / Stimmpakete nie einchecken
+*.onnx
+*.tflite
+keystore.properties
+signing/
+aether-home.bundle
+
+# Aether Studio build output
+/studio/.build/
+/studio/dist/
+/studio/*.spec
+**/__pycache__/

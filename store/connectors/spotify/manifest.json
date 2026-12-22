@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "id": "aether.spotify",
+  "name": "Spotify & Webradio",
+  "version": "1.2.0",
+  "versionCode": 4,
+  "category": "media",
+  "icon": "queue_music",
+  "author": "Aether Home",
+  "description": "Spielt Musik, Künstler und Playlists auf Spotify („Spiele Queen“, „Spiele die Playlist Chill“) und setzt mit nur „Spotify“ das zuletzt Gehörte fort – mit Ansage, was läuft. Dazu Wiedergabe-Steuerung, Lieblings-Playlist und eigener Webradio-Stream. Mit eigener Spotify-Developer-App: Client-ID eintragen und „Verbinde mein Spotify“ sagen, dann spielt Aether gezielt Titel und Playlists aus deinem Konto.",
+  "tags": [
+    "spotify",
+    "playlist",
+    "musik",
+    "radio",
+    "webradio",
+    "stream",
+    "pause",
+    "weiter",
+    "lieblingsmusik",
+    "medien"
+  ],
+  "requiresApps": [
+    {
+      "package": "com.spotify.music",
+      "label": "Spotify"
+    }
+  ],
+  "settings": [
+    {
+      "key": "client_id",
+      "label": "Client-ID deiner Spotify-Developer-App",
+      "type": "text",
+      "default": "",
+      "description": "Auf developer.spotify.com eine App anlegen, als Redirect-URI aetherhome-spotify://callback eintragen, „Web API“ ankreuzen und die Client-ID hier einfügen. Danach „Verbinde mein Spotify“ sagen. Spotify verlangt dafür Premium."
+    },
+    {
+      "key": "playlist",
+      "label": "Lieblings-Playlist",
+      "type": "text",
+      "default": "",
+      "description": "Link aus Spotify („Teilen → Link kopieren“), z. B. https://open.spotify.com/playlist/…"
+    },
+    {
+      "key": "stream_url",
+      "label": "Eigener Webradio-Stream",
+      "type": "text",
+      "default": "",
+      "description": "Direkte Stream-Adresse (https://…mp3/aac/m3u8), z. B. vom Lieblingssender.",
+      "minLevel": 1
+    },
+    {
+      "key": "stream_name",
+      "label": "Name des Streams",
+      "type": "text",
+      "default": "Mein Radio",
+      "minLevel": 1
+    }
+  ],
+  "actions": [
+    {
+      "id": "connect",
+      "title": "Spotify-Konto verbinden",
+      "icon": "music",
+      "risk": "low",
+      "utterances": [
+        "(verbinde|verbind) [dich mit] (mein|meinem) spotify [konto|account]",
+        "spotify (verbinden|koppeln|anmelden)"
+      ],
+      "handler": {
+        "type": "builtin",
+        "builtin": "spotify.connect"
+      }
+    },
+    {
+      "id": "playlist",
+      "title": "Playlist starten",
+      "icon": "queue_music",
+      "risk": "low",
+      "utterances": [
+        "(spiel|spiele|starte|start) [meine] [lieblings]playlist",
+        "(spiel|spiele|starte) [meine] playlist (auf|in|bei|mit) spotify",
+        "(spiel|spiele) [meine] (lieblingsmusik|musik) (auf|in|bei|mit) spotify"
+      ],
+      "handler": {
+        "type": "builtin",
+        "builtin": "spotify.playlist"
+      }
+    },
+    {
+      "id": "resume",
+      "title": "Spotify fortsetzen",
+      "icon": "play_arrow",
+      "risk": "low",
+      "utterances": [
+        "spotify",
+        "aether spotify",
+        "(spiel|spiele|starte|start) spotify",
+        "spotify (starten|an|öffnen|oeffnen|weiter|fortsetzen|abspielen)",
+        "mach spotify an"
+      ],
+      "handler": {
+        "type": "builtin",
+        "builtin": "spotify.play"
+      }
+    },
+    {
+      "id": "play_playlist",
+      "title": "Playlist suchen & abspielen",
+      "icon": "queue_music",
+      "risk": "low",
+      "utterances": [
+        "(spiel|spiele|starte) [die|meine] playlist {query}",
+        "(spiel|spiele|starte) [die|meine] playlist {query} (auf|in|bei|mit) spotify"
+      ],
+      "params": [
+        {
+          "name": "query",
+          "label": "Name der Playlist",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "handler": {
+        "type": "builtin",
+        "builtin": "spotify.play",
+        "args": {
+          "query": "{query}",
+          "kind": "playlist"
+        }
+      }
+    },
+    {
+      "id": "play",
+      "title": "Auf Spotify abspielen",
+      "icon": "play_arrow",
+      "risk": "low",
+      "utterances": [
+        "(spiel|spiele) (das lied|den song|das stück|den titel|das album) {query} (auf|in|bei|mit) spotify",
+        "(spiel|spiele) {query} (auf|in|bei|mit) spotify"
+      ],
+      "params": [
+        {
+          "name": "query",
+          "label": "Titel, Künstler, Album oder Podcast",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "handler": {
+        "type": "builtin",
+        "builtin": "spotify.play",
+        "args": {
+          "query": "{query}"
+        }
+      }
+    },
+    {
+      "id": "pause",
+      "title": "Pause",
+      "icon": "pause",
+      "risk": "low",
+      "utterances": [
+        "spotify (pause|pausieren|stopp|stop)",
+        "(pausiere|pausier) spotify"
+      ],
+      "handler": {
+        "type": "builtin",
+        "builtin": "media.key",
+        "args": {
+          "key": "play_pause"
+        }
+      }
+    },
+    {
+      "id": "next",
+      "title": "Nächster Titel",
+      "icon": "skip_next",
+      "risk": "low",
+      "utterances": [
+        "spotify (weiter|nächster titel|naechster titel|überspringen|ueberspringen)"
+      ],
+      "handler": {
+        "type": "builtin",
+        "builtin": "media.key",
+        "args": {
+          "key": "next"
+        }
+      }
+    },
+    {
+      "id": "stream",
+      "title": "Eigenes Webradio",
+      "icon": "radio",
+      "risk": "low",
+      "utterances": [
+        "(spiel|spiele|starte) [mein] (eigenes|lieblings) (radio|webradio)",
+        "mein (radio|webradio|stream)",
+        "(spiel|spiele|starte) meinen stream"
+      ],
+      "handler": {
+        "type": "builtin",
+        "builtin": "radio.stream"
+      }
+    }
+  ],
+  "changelog": [
+    "1.2.0: Eigenes Spotify-Konto über eigene Developer-App verbinden („Verbinde mein Spotify“).",
+    "1.1.1: Titelsuche mit „das Lied“, „den Song“ oder „das Album“.",
+    "1.1.0: „Spiele …“ und „Spiele die Playlist …“ auf Spotify, „Spotify“ setzt das zuletzt Gehörte fort und sagt an, was läuft",
+    "1.0.0: Erste Version – Playlist, Wiedergabe-Steuerung, eigener Webradio-Stream"
+  ],
+  "minAppVersionCode": 123
+}

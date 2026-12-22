@@ -1,0 +1,165 @@
+name: Android CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: write   # für die GitHub-Release (APK-Download + Auto-Update-Quelle)
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Versionsnummer festlegen
+        run: |
+          echo "VERSION_CODE=$((203 + ${{ github.run_number }}))" >> "$GITHUB_ENV"
+          echo "VERSION_NAME=0.9.44" >> "$GITHUB_ENV"
+      # Das Repo nutzt SHA-256-Objekte; actions/checkout unterstuetzt das nicht,
+      # ein normales git clone erkennt das Format automatisch.
+      - name: Checkout (SHA-256-Repo)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone --no-checkout "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" .
+          git checkout --detach "${{ github.sha }}"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Quellen prüfen (Stimmpakete, Bildmodell, KI-Modelle, Radio – nur Hinweis)
+        continue-on-error: true
+        run: |
+          python3 - <<'EOF'
+          import json, urllib.request
+          urls = [p["archiveUrl"] for p in json.load(open("app/src/main/assets/voices/catalog.json"))["packs"] if p.get("archiveUrl")]
+          urls.append("https://storage.googleapis.com/download.tensorflow.org/models/tflite/mobilenet_v1_1.0_224_quant_and_labels.zip")
+          urls += [m["url"] for m in json.load(open("store/models.json"))["models"]]
+          for u in urls:
+              try:
+                  r = urllib.request.urlopen(urllib.request.Request(u, method="HEAD"), timeout=20)
+                  print("OK ", r.status, u)
+              except Exception as e:
+                  print("::warning::Nicht erreichbar:", u, e)
+          for server in ["de1.api.radio-browser.info", "all.api.radio-browser.info"]:
+              u = f"https://{server}/json/stations/search?name=1live&limit=3&hidebroken=true&order=clickcount&reverse=true"
+              try:
+                  req = urllib.request.Request(u, headers={"User-Agent": "AetherHome/0.5"})
+                  data = json.load(urllib.request.urlopen(req, timeout=20))
+                  print("OK radio", server, [(d["name"], d["url_resolved"]) for d in data])
+              except Exception as e:
+                  print("::warning::Radio-Datenbank nicht erreichbar:", server, e)
+          EOF
+
+      - name: Tests & APKs bauen (Test-APK + unsignierte Release-APK)
+        env:
+          AETHER_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.AETHER_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          set -o pipefail
+          ./gradlew :core:test :app:assembleDebug :app:assembleRelease \
+            -Paether.publicBuild=true -Paether.versionCode=$VERSION_CODE -Paether.versionName=$VERSION_NAME \
+            --no-daemon --stacktrace 2>&1 | tee build.log
+          grep -E "sherpa-onnx|WARNUNG" build.log || true
+
+      - name: 16-KB-Seiten pruefen (Android 15+, z. B. Galaxy A56)
+        run: python3 tools/check_16k_alignment.py app/build/outputs/apk/debug/app-debug.apk
+
+      # Signiert wird bei jedem Push (auch Branches), damit die APK vor dem Release geprueft und
+      # als Update auf dem A13 getestet werden kann. Veroeffentlicht wird nur vom Standardbranch.
+      - name: APK mit dauerhaftem Release-Schluessel signieren
+        if: github.event_name == 'push'
+        env:
+          AETHER_RELEASE_KEYSTORE: ${{ secrets.AETHER_RELEASE_KEYSTORE }}
+          AETHER_RELEASE_PASSWORD: ${{ secrets.AETHER_RELEASE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          : "${AETHER_RELEASE_KEYSTORE:?Release-Keyspeicher fehlt}"
+          : "${AETHER_RELEASE_PASSWORD:?Release-Passwort fehlt}"
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)
+          KEYSTORE=$(mktemp "$RUNNER_TEMP/aether-release.XXXXXXXX")
+          trap 'rm -f -- "$KEYSTORE"' EXIT
+          printf '%s' "$AETHER_RELEASE_KEYSTORE" | base64 --decode > "$KEYSTORE"
+          EXPECTED=5731a8590834123b6ffdb932b87b4f087eaa670194f640195fb6b8548bb78e75
+          ACTUAL=$(keytool -exportcert -storetype PKCS12 -keystore "$KEYSTORE" \
+            -storepass:env AETHER_RELEASE_PASSWORD -alias aether-home | sha256sum | cut -d' ' -f1)
+          if [ "$ACTUAL" != "$EXPECTED" ]; then
+            echo "::error::Falscher Signaturschluessel fuer die oeffentliche APK."
+            exit 1
+          fi
+          APK_DIR=app/build/outputs/apk/debug
+          "$APKSIGNER" sign --ks "$KEYSTORE" --ks-type PKCS12 --ks-key-alias aether-home \
+            --ks-pass env:AETHER_RELEASE_PASSWORD --out "$APK_DIR/aether-public.apk" "$APK_DIR/app-debug.apk"
+          "$APKSIGNER" verify "$APK_DIR/aether-public.apk"
+          # Fertige APK muss dasselbe Zertifikat tragen wie die oeffentliche v0.9.37 (sonst kein Update mit Datenerhalt).
+          SIGNED=$("$APKSIGNER" verify --print-certs "$APK_DIR/aether-public.apk" | sed -n 's/.*certificate SHA-256 digest: //p' | head -1)
+          echo "Zertifikat der APK: $SIGNED"
+          if [ "$SIGNED" != "$EXPECTED" ]; then
+            echo "::error::APK-Zertifikat $SIGNED passt nicht zu v0.9.37 ($EXPECTED)."
+            exit 1
+          fi
+
+      - name: Buildcode muss ueber dem letzten Release liegen
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          LAST=$(gh release download --repo "$GITHUB_REPOSITORY" --pattern update.json --output - 2>/dev/null \
+            | python3 -c 'import json,sys; print(json.load(sys.stdin)["versionCode"])' || echo 0)
+          echo "Letzter Release-Buildcode: $LAST, neuer Buildcode: $VERSION_CODE"
+          if [ "$VERSION_CODE" -le "$LAST" ]; then
+            echo "::error::Buildcode $VERSION_CODE ist nicht groesser als $LAST."
+            exit 1
+          fi
+
+      - name: APKs einsammeln
+        run: |
+          mkdir -p dist
+          APK_DIR=app/build/outputs/apk/debug
+          SOURCE="$APK_DIR/app-debug.apk"
+          SIGNING=test
+          if [[ -f "$APK_DIR/aether-public.apk" ]]; then
+            SOURCE="$APK_DIR/aether-public.apk"
+            SIGNING=release
+          fi
+          cp "$SOURCE" "dist/Aether-Home-$VERSION_NAME.apk"
+          cp app/build/outputs/apk/release/app-release-unsigned.apk "dist/aether-home-$VERSION_NAME-release-unsigned.apk"
+          APK="Aether-Home-$VERSION_NAME.apk"
+          SHA=$(sha256sum "dist/$APK" | cut -d' ' -f1)
+          SIZE=$(stat -c%s "dist/$APK")
+          cat > dist/update.json <<EOF
+          {"versionCode": $VERSION_CODE, "versionName": "$VERSION_NAME", "apk": "$APK", "sha256": "$SHA",
+           "sizeBytes": $SIZE, "minSdk": 26, "signing": "$SIGNING",
+           "notes": ["Kompatibilität mit Aether Studio für Windows", "Eigene Themes, Live-Hintergründe und Routinen", "Offizielle Skills und Community-Skills im Store"]}
+          EOF
+          ls -la dist
+          cat dist/update.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aether-home-${{ env.VERSION_NAME }}
+          path: dist/*
+
+      - name: GitHub-Release veröffentlichen
+        if: github.event_name == 'push' && github.event.repository.default_branch == github.ref_name
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v$VERSION_NAME"
+          cat > notes.md <<EOF
+          **Aether Home $VERSION_NAME** (Build $VERSION_CODE, Branch \`${GITHUB_REF_NAME}\`)
+
+          - **Aether-Home-$VERSION_NAME.apk** – mit dem dauerhaften Aether-Release-Schlüssel signiert. Beim Wechsel von v0.9.35 oder einer Test-APK ist eine einmalige Neuinstallation nötig.
+          - **aether-home-$VERSION_NAME-release-unsigned.apk** – unsignierte Release-Variante (zum späteren Signieren mit eigenem Schlüssel; so nicht installierbar).
+          - **update.json** – Versionsinfo für den eingebauten Auto-Updater.
+
+          - Mehrere Befehle in einem Satz („Stell einen Timer auf fünf Minuten und mach die Musik leiser“).
+          - Gleichmäßigere Lautstärke per Sprache und Bluetooth, sanftere Weckrampe, ruhigere Regler.
+          - Neue Skills: WebUntis-Stundenplan, Musikerkennung (AudD) und Spotify mit eigenem Konto.
+          - Update: beim Herunterladen bedienbar, nach dem Update öffnet sich Aether von selbst.
+          EOF
+          gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --title "Aether Home $VERSION_NAME" \
+            --notes-file notes.md --target "$GITHUB_SHA" --latest
